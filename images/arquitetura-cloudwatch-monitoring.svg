@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-label="Arquitetura do laboratório Amazon CloudWatch com SNS">
+  <defs>
+    <style>
+      .title{font:700 28px Arial,sans-serif;fill:#1f2937}
+      .sub{font:14px Arial,sans-serif;fill:#4b5563}
+      .label{font:700 15px Arial,sans-serif;fill:#1f2937}
+      .small{font:12px Arial,sans-serif;fill:#374151}
+      .tiny{font:11px Arial,sans-serif;fill:#4b5563}
+      .box{fill:#ffffff;stroke:#9ca3af;stroke-width:1.5;rx:12;ry:12}
+      .ec2{fill:#eff6ff;stroke:#3b82f6;stroke-width:2;rx:12;ry:12}
+      .cw{fill:#fff7ed;stroke:#f59e0b;stroke-width:2;rx:12;ry:12}
+      .sns{fill:#fdf2f8;stroke:#ec4899;stroke-width:2;rx:12;ry:12}
+      .mail{fill:#ecfdf5;stroke:#10b981;stroke-width:2;rx:12;ry:12}
+      .panel{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5;rx:12;ry:12}
+      .arrow{stroke:#4b5563;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+      .arrowBlue{stroke:#2563eb;stroke-width:2.2;fill:none;marker-end:url(#arrowBlue)}
+      .arrowOrange{stroke:#d97706;stroke-width:2.2;fill:none;marker-end:url(#arrowOrange)}
+      .arrowPink{stroke:#db2777;stroke-width:2.2;fill:none;marker-end:url(#arrowPink)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#4b5563"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#2563eb"/></marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#d97706"/></marker>
+    <marker id="arrowPink" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#db2777"/></marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="#f8fafc"/>
+  <text x="600" y="44" text-anchor="middle" class="title">Monitoramento com Amazon CloudWatch + SNS</text>
+  <text x="600" y="70" text-anchor="middle" class="sub">Métrica de CPU da EC2 → Alarme CloudWatch → Notificação por e-mail</text>
+
+  <!-- EC2 -->
+  <rect x="60" y="180" width="240" height="170" class="ec2"/>
+  <text x="180" y="215" text-anchor="middle" class="label">Amazon EC2</text>
+  <text x="180" y="238" text-anchor="middle" class="small">Instância de teste</text>
+  <text x="180" y="264" text-anchor="middle" class="tiny">Amazon Linux / t2.micro</text>
+  <text x="180" y="286" text-anchor="middle" class="tiny">Carga de CPU gerada com</text>
+  <text x="180" y="304" text-anchor="middle" class="tiny">ferramenta de stress</text>
+  <text x="180" y="330" text-anchor="middle" class="tiny">Security Group: acesso mínimo</text>
+
+  <!-- CloudWatch -->
+  <rect x="430" y="150" width="300" height="230" class="cw"/>
+  <text x="580" y="185" text-anchor="middle" class="label">Amazon CloudWatch</text>
+  <text x="580" y="210" text-anchor="middle" class="small">Métrica + Alarme</text>
+  <rect x="455" y="228" width="250" height="58" class="box"/>
+  <text x="580" y="252" text-anchor="middle" class="small">Métrica: CPUUtilization</text>
+  <text x="580" y="272" text-anchor="middle" class="tiny">Statistic: Average | Period: 5 min</text>
+  <rect x="455" y="298" width="250" height="62" class="box"/>
+  <text x="580" y="322" text-anchor="middle" class="small">Condição: &gt; 70% (1/1)</text>
+  <text x="580" y="342" text-anchor="middle" class="tiny">Estados: OK / ALARM / INSUFFICIENT_DATA</text>
+
+  <!-- SNS -->
+  <rect x="860" y="170" width="260" height="150" class="sns"/>
+  <text x="990" y="205" text-anchor="middle" class="label">Amazon SNS</text>
+  <text x="990" y="228" text-anchor="middle" class="small">Tópico de notificação</text>
+  <text x="990" y="254" text-anchor="middle" class="tiny">Ação: In alarm</text>
+  <text x="990" y="276" text-anchor="middle" class="tiny">Assinatura por e-mail</text>
+  <text x="990" y="298" text-anchor="middle" class="tiny">Confirmação obrigatória</text>
+
+  <!-- Email -->
+  <rect x="910" y="420" width="160" height="100" class="mail"/>
+  <text x="990" y="455" text-anchor="middle" class="label">E-mail</text>
+  <text x="990" y="478" text-anchor="middle" class="small">Assinante</text>
+  <text x="990" y="500" text-anchor="middle" class="tiny">recebe alerta</text>
+
+  <!-- arrows -->
+  <path d="M300 255 L430 255" class="arrowBlue"/>
+  <text x="365" y="242" text-anchor="middle" class="tiny" fill="#2563eb">métricas</text>
+
+  <path d="M730 250 L860 245" class="arrowOrange"/>
+  <text x="795" y="232" text-anchor="middle" class="tiny" fill="#d97706">estado ALARM</text>
+
+  <path d="M990 320 L990 420" class="arrowPink"/>
+  <text x="1018" y="375" class="tiny" fill="#db2777">publica</text>
+
+  <!-- validation panel -->
+  <rect x="60" y="420" width="760" height="140" class="panel"/>
+  <text x="440" y="452" text-anchor="middle" class="label">Validação do laboratório</text>
+  <text x="90" y="482" class="small">1. Gerar carga de CPU na EC2 (stress)</text>
+  <text x="90" y="506" class="small">2. CloudWatch avalia a métrica e muda o alarme para ALARM</text>
+  <text x="90" y="530" class="small">3. SNS envia e-mail ao assinante confirmado</text>
+  <text x="470" y="482" class="small">4. Conferir gráfico e histórico no CloudWatch</text>
+  <text x="470" y="506" class="small">5. Evidências: print do alarme + print do e-mail</text>
+  <text x="470" y="530" class="small">6. Encerrar carga e remover recursos de teste</text>
+</svg>
